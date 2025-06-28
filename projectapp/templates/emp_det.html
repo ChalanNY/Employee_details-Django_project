@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee details</title>
+</head>
+<body>
+    <table style="border: 3px solid black" border="2" cellspacing="0" cellpadding="10">
+        <tr>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Role</th>
+        <th>Salary</th>
+        <th>Action</th>
+        </tr>
+        {% for i in key %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.dep}}</td>
+            <td>{{i.role}}</td>
+            <td>{{i.sal}}</td>
+            <td>
+                <a href="{% url 'edit_emp_details' i.id %}">Edit</a>
+                <a href="{% url 'delete_details' i.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
