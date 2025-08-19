@@ -20,8 +20,7 @@ from projectapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('forms/',views.prac),
-    path('add_emp/',views.emp),
+    path('',views.add_emp),
     path('emp_details/',views.emp_details, name='emp1'),
     path('edit_emp_details/<int:id>',views.edit_emp_details,name='edit_emp_details'),
     path('delete_details/<int:id>',views.delete_details,name='delete_details')

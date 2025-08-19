@@ -5,22 +5,8 @@ from django.http import HttpResponse
 from projectapp.models import Details
 from projectapp.models import Employee
 
-# Create your views here.
-# def book_data(request):
-#     bk=book.objects.all()
-#     return render(request,'project.html',{'key':bk})
 
-# def prac(request):
-#     if request.method=='POST':
-#         name=request.POST.get('name')
-#         age=request.POST.get('age')
-#         location=request.POST.get('location')
-#         ph_no=request.POST.get('ph_no')
-#         Details.objects.create(name=name,age=age,location=location,ph_no=ph_no)
-#         return HttpResponse('Author  has been added succesfully')
-#     return render(request,'practice.html')
-
-def emp(request):
+def add_emp(request):
     if request.method=='POST':
         name=request.POST.get('name')
         dep=request.POST.get('dep')
@@ -28,7 +14,7 @@ def emp(request):
         sal=request.POST.get('sal')
         Employee.objects.create(name=name,dep=dep,role=role,sal=sal)
         return redirect(emp_details)
-    return render(request,'practice.html')
+    return render(request,'add_emp.html')
 
 def emp_details(request):
     det=Employee.objects.all()
